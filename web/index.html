@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Breakout Gymnasium Lab</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="game-pane" aria-label="Breakout game view">
+        <header class="topbar">
+          <div>
+            <h1>Breakout Gymnasium Lab</h1>
+            <p id="connectionStatus">Connecting...</p>
+          </div>
+          <div class="status-pills">
+            <span id="modePill">human</span>
+            <span id="runPill">paused</span>
+            <span id="envPill">env pending</span>
+          </div>
+        </header>
+
+        <div class="canvas-wrap">
+          <canvas id="gameCanvas" width="640" height="480"></canvas>
+          <div id="canvasOverlay" class="canvas-overlay">Waiting for Gymnasium frame</div>
+        </div>
+
+        <div class="key-help" aria-label="Keyboard controls">
+          <span><kbd>←</kbd> LEFT</span>
+          <span><kbd>→</kbd> RIGHT</span>
+          <span><kbd>Space</kbd> FIRE</span>
+          <span><kbd>Idle</kbd> NOOP</span>
+        </div>
+
+        <div class="runtime-strip">
+          <div>
+            <span class="metric-label">Action</span>
+            <strong id="actionValue">NOOP</strong>
+          </div>
+          <div>
+            <span class="metric-label">Episode reward</span>
+            <strong id="episodeReward">0</strong>
+          </div>
+          <div>
+            <span class="metric-label">Total steps</span>
+            <strong id="totalSteps">0</strong>
+          </div>
+          <div>
+            <span class="metric-label">Episodes</span>
+            <strong id="episodes">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <aside class="control-pane" aria-label="Experiment session controls">
+        <section class="panel">
+          <h2>Session</h2>
+          <div class="segmented" role="group" aria-label="Mode">
+            <button class="mode-button active" data-mode="human">Human</button>
+            <button class="mode-button" data-mode="train">Train</button>
+            <button class="mode-button" data-mode="test">Test</button>
+          </div>
+
+          <div class="button-grid">
+            <button id="startResetButton" class="primary wide-button">Start</button>
+          </div>
+
+          <label>
+            Game speed <span id="gameSpeedValue">30 steps/s</span>
+            <input id="gameSpeed" type="range" min="1" max="120" value="30">
+          </label>
+        </section>
+
+        <section class="panel">
+          <h2>Train</h2>
+          <label class="switch-row">
+            <input id="trainTakeover" type="checkbox">
+            <span>Keyboard takeover</span>
+          </label>
+        </section>
+
+        <section class="panel">
+          <h2>Test</h2>
+          <div class="input-grid">
+            <label>
+              Episodes
+              <input id="testEpisodes" type="number" min="1" value="100">
+            </label>
+            <label>
+              Seed
+              <input id="seedInput" type="number" value="42">
+            </label>
+          </div>
+          <div class="button-grid">
+            <button id="singleTrialButton">Single trial</button>
+            <button id="testPlanButton">Test plan</button>
+          </div>
+          <div class="return-metric">
+            <span class="metric-label">Mean episodic return</span>
+            <strong id="meanReturnValue">0</strong>
+          </div>
+          <canvas id="returnChart" width="320" height="130" aria-label="Mean episodic return chart"></canvas>
+        </section>
+
+        <section class="panel stats-panel">
+          <h2>Statistics</h2>
+          <dl>
+            <div><dt>Average reward</dt><dd id="averageReward">0</dd></div>
+            <div><dt>Last reward</dt><dd id="lastReward">0</dd></div>
+            <div><dt>Wins</dt><dd id="wins">0</dd></div>
+            <div><dt>Losses</dt><dd id="losses">0</dd></div>
+            <div><dt>Elapsed</dt><dd id="elapsed">0s</dd></div>
+            <div><dt>Stop reason</dt><dd id="stopReason">none</dd></div>
+          </dl>
+        </section>
+
+        <section class="panel">
+          <h2>Neural Settings</h2>
+          <p class="placeholder-text">Reserved for model configuration.</p>
+        </section>
+      </aside>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
